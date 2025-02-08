@@ -29,26 +29,27 @@ The data_requests section contains an array of objects, each representing a data
 Each request includes:
 
 * key: Identifies the type of data retrieval operation. Example values:
+        * SemaphoreInput: Requests data inputs from Semaphore: https://github.com/conrad-blucher-institute/semaphore.
+        * SemaphoreOutputLatest: Requests the latest Output from Semaphore.
 
-* SemaphoreInputs: Used for retrieving observational or forecasted data.
+* args: Contains the parameters for data retrieval specefied for each key:
 
-* SemaphoreOutputLatest: Used for retrieving the latest model predictions.
+SemaphoreInputs:
+   * column_name: Name of the column in the output CSV.
 
-* args: Contains the parameters for data retrieval, such as:
+   * location: Specifies the geographic location for data collection.
 
-* column_name: Name of the column in the output CSV.
+   * source: Indicates the data provider (e.g., NOAATANDC, NDFD_EXP).
 
-* location: Specifies the geographic location for data collection.
+   * series: Defines the data series to fetch (e.g., dWaterTmp, pAirTemp).
 
-* source: Indicates the data provider (e.g., NOAATANDC, NDFD_EXP).
+   * interval: The data sampling interval in seconds.
 
-* series: Defines the data series to fetch (e.g., dWaterTmp, pAirTemp).
+   * range: Specifies the time range for data retrieval (e.g., [-144, 0] for past 144 hours, [0, 120] for future 120 hours).
 
-* interval: The data sampling interval in seconds.
-
-* range: Specifies the time range for data retrieval (e.g., [-144, 0] for past 144 hours, [0, 120] for future 120 hours).
-
-* model_names: (For SemaphoreOutputLatest) Lists models contributing to a prediction.
+SemaphoreOutputLatest:
+   * column_name: Name of the column that will hold this data.
+   * model_names: Lists models contributing to a prediction.
 
 Example Data Request:
 
@@ -74,21 +75,35 @@ The post_processing section applies transformations to the retrieved data. Each 
 
 * key: Defines the type of processing.
 
-* AddMostRecentMeasurement: Merges the most recent measurement with a corresponding prediction.
+   * AddMostRecentMeasurement: Merges the most recent measurement with a corresponding prediction.
+      args:
+       * measurement_col_key: Name of the column with measured data.
+       * prediction_col_key: Name of the column with predicted data.
 
-* LinearInterpolation: Applies interpolation to fill missing values at specified intervals.
+   * LinearInterpolation: Applies interpolation to fill missing values at specified intervals.
+      args:
+       * col_name: Name of the column that holds the data.
+       * interpolation_interval(seconds):  The interval of time between each interpolated value.
+       * limit: The largest gap of time to interpolate.
 
-* args: Contains parameters for the operation, such as:
+   * ArithmeticOperation: Performs an arithmetic operation on columns in a data frame. Such as addition, multiplication, subtraction, division, and modulo.
+       args:
+       * op: Operation to be used. For example, addition.
+       * left_col_key: The key the column that will be on the left side of the operation.
+       * right_col_key: The key for the column on the right side of the operation.
+       * out_col_key: The key to save the column under.
 
-* measurement_col_key: Column name for the observed measurement.
+  * Combine: Combines two columns
+      args:
+      * left_col_key: The key the column that will be on the left side of the operation.
+      * right_col_key: The key for the column on the right side of the operation.
 
-* prediction_col_key: Column name for the prediction.
-
-* col_name: Column to be interpolated.
-
-* interpolation_interval: Time interval for interpolation (e.g., 3600 seconds).
-
-* limit: Maximum allowed gap for interpolation (e.g., 144000 seconds).
+  * ImmediateArithmeticOperation: Performs an arithmetic operation on columns in a data frame in comparison to a constant. Such as addition, multiplication, subtraction, division, and modulo.
+      args:
+       * op: Operation to be used. For example, addition.
+       * left_col_key: The key the column that will be on the left side of the operation.
+       * value: The right operands value.
+       * out_col_key: The key to save the column under.
 
 Example Post-Processing Operation:
 

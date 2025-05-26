@@ -28,7 +28,7 @@ Information Needed:
      - Included Columns: The list of final column names to include in the CSV, pulled from data request and post-processing output column names.
 
 
-# Visualizing the data
+# Visualizing the Data
 
 First, understand the requirements for the chart. Will it be a new page or linked inside an existing page?
 
@@ -53,7 +53,7 @@ First, understand the requirements for the chart. Will it be a new page or linke
           `</router-link>`
 
   
-  ## Creating the chart with the highcharts library
+  ## Creating the Chart with the Highcharts Library
     Highcharts Documentation: https://api.highcharts.com/highcharts/exporting.url
     Vue Documentation: https://vuejs.org/guide/introduction.html
    Steps: 
@@ -62,7 +62,7 @@ First, understand the requirements for the chart. Will it be a new page or linke
       - csvURL: point it to your new CSV file
       - fetchAndFilterData: adjust how your data is processed for the chart
       - buildChart: edit chart settings (title, type, series, etc.)
-  ## Styling the newly created page
+  ## Styling the Newly Created Page
    - Use the# ` <template>` to structure and style your page
    - vue-ui/src/tailwind.config.js contains common used colors of the page and their names. Use these when styling the pages.
    - vue-ui/src/assets/tailwind.css contains animations that are commonly used through out the pages.

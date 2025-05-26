@@ -4,9 +4,9 @@ This guide is intended to help new developers understand parts of Flare that are
 
 The first step is to create the CSPEC. 
 Information Needed:
-- Chart Name: Choose a name that represents the area the data is predicting.
-- CSPEC Version: At the moment, we only support version 1.0.0 of the CSPEC. If a new section is added to the CSPEC, then a new version will be introduced.
-- Data Requests: Handles gathering data from different data sources through Semaphore.
+- **Chart Name**: Choose a name that represents the area the data is predicting.
+- **CSPEC Version**: At the moment, we only support version 1.0.0 of the CSPEC. If a new section is added to the CSPEC, then a new version will be introduced.
+- **Data Requests**: Handles gathering data from different data sources through Semaphore.
     - Key: Determines whether the data request will access Semaphore’s `SemaphoreInputs` or `SemaphoreOutputLatest` endpoint.
          - SemaphoreInputs: Retrieves the specified inputs from Semaphore’s database.
          - SemaphoreOutputLatest:  Retrieves the latest prediction/output made for each specified model.
@@ -19,11 +19,11 @@ Information Needed:
     - Interval(Only used in SemaphoreInputs: The interval of the data in seconds (e.g., hourly).
     - Range(Only used in SemaphoreInputs): The time range of the data in hours, formatted as [from, to]. 0 represents the current time. Negative numbers indicate the past, and positive numbers indicate the future.
 
-- PostProcessing: Defines the operations to perform after data is collected. Note: Post-processing classes that modify data must specify both an input key and an output key for the resulting data.
+- **PostProcessing**: Defines the operations to perform after data is collected. Note: Post-processing classes that modify data must specify both an input key and an output key for the resulting data.
     - Key: The name of the post-processing class to use.
     - Args: Arguments required by the specified key. Refer to the documentation of each post-processing class for more details.
 
-- Csv Config: Specifies the format of the final CSV sent to the frontend.
+- **Csv Config**: Specifies the format of the final CSV sent to the frontend.
      - Csv Name:  The filename of the CSV. Follow the naming conventions used in other CSVs.
      - Included Columns: The list of final column names to include in the CSV, pulled from data request and post-processing output column names.
 
@@ -33,7 +33,6 @@ Information Needed:
 First, understand the requirements for the chart. Will it be a new page or linked inside an existing page?
 
   ## Creating routing to a new page
-    Whether it is a new page or linked in an existing page you will need to create the routing to each page. 
     1. Go to vue-ui/src/views
     2. Create a new .vue file (e.g., AirTemperature.vue)
     3. Add a route:

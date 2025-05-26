@@ -1,4 +1,4 @@
-
+This guide is intended to help new developers understand parts of Flare that aren't self-explanatory and were left to developer discretion. It also provides a minimal walkthrough for visualizing a new model within the Flare system.
 
 # Creating the CSPEC
 

@@ -1,0 +1,1 @@
+- If you want to test the crontab command on VS Code. Remove the "*/15 * * * * " command and all "\"(forward slashes).

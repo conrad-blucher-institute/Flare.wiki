@@ -104,15 +104,17 @@ The post_processing section applies transformations to the retrieved data. Each 
        * col_name: Name of the column that holds the data.
        * interpolation_interval(seconds):  The interval of time between each interpolated value.
        * limit: The largest gap of time to interpolate.
+
+   * Percentile: Calculates a given percentile value based on ensemble data in a row. 
+      args:
+       * col_key: The name of the column that holds the data.
+       * percentile: The percentile to compute, for example, 50 for the 50th percentile.
+       * output_col_key: The column that the percentile calculation is saved to. "value" will be appended to what is written in this field. 
      
    * RowStatistics: Calculates the minimum, maximum, and median, of ensemble data in a row. 
       args:
        * metrics: The statistical value to compute, for example, "median".
        * col_name: The name of the column that holds the data.
-
-
-
-
 
 Example Post-Processing Operation:
 

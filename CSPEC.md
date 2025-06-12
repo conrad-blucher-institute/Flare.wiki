@@ -104,6 +104,12 @@ The post_processing section applies transformations to the retrieved data. Each 
        * col_name: Name of the column that holds the data.
        * interpolation_interval(seconds):  The interval of time between each interpolated value.
        * limit: The largest gap of time to interpolate.
+     
+   * RowStatistics: Calculates the minimum, maximum, and median, of ensemble data in a row. 
+      args:
+       * metrics: The statistical value to compute, for example, "median".
+       * col_name: The name of the column that holds the data.
+
 
 
 

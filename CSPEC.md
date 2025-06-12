@@ -80,13 +80,7 @@ The post_processing section applies transformations to the retrieved data. Each 
        * measurement_col_key: Name of the column with measured data.
        * prediction_col_key: Name of the column with predicted data.
 
-   * LinearInterpolation: Applies interpolation to fill missing values at specified intervals.
-      args:
-       * col_name: Name of the column that holds the data.
-       * interpolation_interval(seconds):  The interval of time between each interpolated value.
-       * limit: The largest gap of time to interpolate.
-
-   * ArithmeticOperation: Performs an arithmetic operation on columns in a data frame. Such as addition, multiplication, subtraction, division, and modulo.
+  * ArithmeticOperation: Performs an arithmetic operation on columns in a data frame. Such as addition, multiplication, subtraction, division, and modulo.
        args:
        * op: Operation to be used. For example, addition.
        * left_col_key: The key the column that will be on the left side of the operation.
@@ -104,6 +98,15 @@ The post_processing section applies transformations to the retrieved data. Each 
        * left_col_key: The key the column that will be on the left side of the operation.
        * value: The right operands value.
        * out_col_key: The key to save the column under.
+
+   * LinearInterpolation: Applies interpolation to fill missing values at specified intervals.
+      args:
+       * col_name: Name of the column that holds the data.
+       * interpolation_interval(seconds):  The interval of time between each interpolated value.
+       * limit: The largest gap of time to interpolate.
+
+
+
 
 Example Post-Processing Operation:
 

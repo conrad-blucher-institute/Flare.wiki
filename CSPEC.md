@@ -103,7 +103,7 @@ The post_processing section applies transformations to the retrieved data. Each 
       args:
        * col_name: Name of the column that holds the data.
        * interpolation_interval(seconds):  The interval of time between each interpolated value.
-       * limit: The largest gap of time to interpolate.
+       * limit: The number of consecutive NaNs in a row to interpolate.
 
    * Percentile: Calculates a given percentile value based on ensemble data in a row. 
       args:
